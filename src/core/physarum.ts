@@ -1,7 +1,7 @@
 import type { Params } from './params';
 
 /**
- * The dish and the slime on it. Each agent is a point with a heading;
+ * The field and the slime on it. Each agent is a point with a heading;
  * together they leave a trail, and the trail is what they follow.
  * The edges wrap around (a torus), so an agent that leaves on one side comes back on the other.
  */
@@ -22,7 +22,7 @@ export type Sim = {
 };
 
 /**
- * Makes a dish with agents that are not placed yet.
+ * Makes a field with agents that are not placed yet.
  *
  * @param width  Cells across
  * @param height Cells up
@@ -58,7 +58,7 @@ function sense(sim: Sim, x: number, y: number): number {
 /**
  * Adds trail around a cell, for example where the user drags. Agents follow it like food.
  *
- * @param sim    Dish to change
+ * @param sim    Field to change
  * @param x      Center cell x
  * @param y      Center cell y
  * @param radius Radius in cells
@@ -85,7 +85,7 @@ export function addTrail(sim: Sim, x: number, y: number, radius: number, amount:
  *
  * Then every cell is mixed with the average of its 3 × 3 neighbors (`diffuse`) and fades (`decay`).
  *
- * @param sim    Dish to change
+ * @param sim    Field to change
  * @param params Sensor, turning, trail and fading numbers
  */
 export function step(sim: Sim, params: Params): void {
@@ -168,7 +168,7 @@ export type Spawn = 'random' | 'ring-in' | 'ring-out' | 'center';
 /**
  * Places the agents and empties the trail.
  *
- * @param sim   Dish to change
+ * @param sim   Field to change
  * @param spawn Layout: spread everywhere, on a ring facing the center, on a ring facing out, or in a small disc
  */
 export function spawn(sim: Sim, kind: Spawn): void {
@@ -200,9 +200,9 @@ export function spawn(sim: Sim, kind: Spawn): void {
 }
 
 /**
- * Total trail in the dish. Used by the tests: spreading keeps it, fading shrinks it.
+ * Total trail in the field. Used by the tests: spreading keeps it, fading shrinks it.
  *
- * @param sim Dish to measure
+ * @param sim Field to measure
  */
 export function totalTrail(sim: Sim): number {
   let sum = 0;

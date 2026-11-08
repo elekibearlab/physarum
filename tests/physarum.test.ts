@@ -10,7 +10,7 @@ function make(seed: number, count = 500) {
 }
 
 describe('physarum', () => {
-  it('gives the same dish for the same seed', () => {
+  it('gives the same field for the same seed', () => {
     const a = make(1);
     const b = make(1);
     for (let i = 0; i < 30; i++) {
@@ -21,7 +21,7 @@ describe('physarum', () => {
     expect(a.x).toEqual(b.x);
   });
 
-  it('keeps every agent inside the dish', () => {
+  it('keeps every agent inside the field', () => {
     const sim = make(2);
     for (let i = 0; i < 100; i++) {
       step(sim, DEFAULT_PARAMS);

@@ -33,14 +33,14 @@ type Props = {
 const degrees = (radians: number) => `${Math.round((radians * 180) / Math.PI)}°`;
 
 /**
- * The control panel on the right. From the top: "Playback", "Behaviors", "Numbers", "Dish", "Display".
+ * The control panel on the right. From the top: "Playback", "Behaviors", "Numbers", "Field", "Display".
  *
  * @param props.presets         Behaviors to choose from
  * @param props.presetId        Selected behavior
  * @param props.running         Whether it is playing
  * @param props.speed           Steps per frame
- * @param props.boards          Dish sizes to choose from
- * @param props.boardId         Current dish size
+ * @param props.boards          Field sizes to choose from
+ * @param props.boardId         Current field size
  * @param props.seed            Seed for the starting positions
  * @param props.params          Sensor, turning, trail and fading numbers
  * @param props.display         How the trail looks
@@ -49,7 +49,7 @@ const degrees = (radians: number) => `${Math.round((radians * 180) / Math.PI)}°
  * @param props.onToggleRunning Plays or stops
  * @param props.onStep          Moves one frame
  * @param props.onSpeedChange   Changes the steps per frame
- * @param props.onBoardChange   Changes the dish size
+ * @param props.onBoardChange   Changes the field size
  * @param props.onSeedChange    Changes the seed
  * @param props.onParamsChange  Changes a number
  * @param props.onRestart       Puts the agents back at the start
@@ -166,7 +166,7 @@ export function ControlPanel(props: Props) {
         />
       </Section>
 
-      <Section title={t({ ja: '皿', en: 'Dish' })}>
+      <Section title={t({ ja: '盤面', en: 'Field' })}>
         <Select
           label={t({ ja: '大きさ', en: 'Size' })}
           value={props.boardId}

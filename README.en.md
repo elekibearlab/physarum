@@ -20,7 +20,7 @@ Each agent reads the trail ahead on the left, front and right, turns toward the 
   - Drag to drop food (trail)
 - **Parameters**
   - Sensor angle and distance, turn angle, step size, deposit, decay and diffuse
-  - Dish size: 256×144 / 384×216 / 512×288
+  - Field size: 256×144 / 384×216 / 512×288
   - Colors: yellow slime, cyber, mycelium, black and white
 
 ## Tech stack
@@ -65,11 +65,11 @@ tests/       Tests
 
 The slime logic is in `src/core/`. It doesn't depend on any framework or on three, so reading it shows how it all works.
 
-1. **[`src/core/physarum.ts`](src/core/physarum.ts)** — read the trail at 3 points → turn → move and leave trail → spread and fade the whole dish
+1. **[`src/core/physarum.ts`](src/core/physarum.ts)** — read the trail at 3 points → turn → move and leave trail → spread and fade the whole field
 2. **[`src/core/params.ts`](src/core/params.ts)** — sensor angle and distance, turning, step, deposit, fade and spread
 3. **[`src/data/presets.ts`](src/data/presets.ts)** — movement presets (Network, Ring, Bloom, Cells, Veins)
 4. **[`src/shared/palette.ts`](src/shared/palette.ts)** — the table that turns trail strength into color
-5. **[`src/view2d/scene/useSimScene.ts`](src/view2d/scene/useSimScene.ts)** — calls `step` at a fixed 1/60 s, and draws the dish as an image with `fieldImage.ts`
+5. **[`src/view2d/scene/useSimScene.ts`](src/view2d/scene/useSimScene.ts)** — calls `step` at a fixed 1/60 s, and draws the field as an image with `fieldImage.ts`
 
 One agent reads the trail at the front-left, front and front-right, and decides where to turn.\
 This branch inside `step` is the part to read.
@@ -88,14 +88,14 @@ if (front > left && front > right) {
 ```
 
 After turning, the agent moves one step and adds `deposit` of trail to the cell it lands on.\
-When all agents have moved, `diffuseAndDecay` works on the whole dish. It mixes each cell with the average of its 3 × 3 neighbors (`diffuse`) and fades it a little (`decay`).
+When all agents have moved, `diffuseAndDecay` works on the whole field. It mixes each cell with the average of its 3 × 3 neighbors (`diffuse`) and fades it a little (`decay`).
 
 ```ts
 scratch[here + col] = (trail[here + col] * keep + (sum / 9) * params.diffuse) * fade;
 ```
 
 Because the trail spreads, agents notice the trail of others. More spread makes thicker lines; more fade makes thinner ones.\
-The edges of the dish are connected (a torus): an agent that leaves on one side comes back on the other.
+The edges of the field are connected (a torus): an agent that leaves on one side comes back on the other.
 
 ## References
 

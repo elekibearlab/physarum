@@ -10,10 +10,10 @@ type Props = SimSceneOptions & {
 };
 
 /**
- * Canvas for the dish. It fills its parent. Dragging on it drops food.
+ * Canvas for the field. It fills its parent. Dragging on it drops food.
  *
- * @param props.ref          Gets commands: replace the dish, move one frame
- * @param props.initialSim Dish at the start
+ * @param props.ref          Gets commands: replace the field, move one frame
+ * @param props.initialSim Field at the start
  * @param props.running      Whether the slime moves on its own
  * @param props.speed        Steps per frame
  * @param props.params       Sensor, turning, trail and fading numbers

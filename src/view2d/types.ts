@@ -11,7 +11,7 @@ export type SimStats = {
   fps: number;
 };
 
-/** A dish size to choose from on the panel */
+/** A field size to choose from on the panel */
 export type BoardChoice = {
   id: string;
   name: LocalizedText;
@@ -23,7 +23,7 @@ export type BoardChoice = {
 export type SimSceneHandle = {
   /** Moves forward one frame (`speed` steps) */
   step: () => void;
-  /** Replaces the dish and sets the step count back to 0 */
+  /** Replaces the field and sets the step count back to 0 */
   load: (sim: Sim) => void;
 };
 

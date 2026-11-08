@@ -23,11 +23,11 @@ const FOOD_AMOUNT = 2;
 /**
  * Makes a Three.js scene on the canvas and moves the slime.
  *
- * The dish changes every step, so it is in a ref, not in React state.
- * In state, React would re-render every frame, and both React and the draw loop would manage the dish.
+ * The field changes every step, so it is in a ref, not in React state.
+ * In state, React would re-render every frame, and both React and the draw loop would manage the field.
  *
  * @param canvasRef    Canvas to draw on
- * @param initialSim   Dish at the start. It also sets the grid size
+ * @param initialSim   Field at the start. It also sets the grid size
  * @param options      Play state, speed, numbers and display. Each render passes the latest values
  */
 export function useSimScene(

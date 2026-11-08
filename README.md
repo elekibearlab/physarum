@@ -20,7 +20,7 @@
   - ドラッグで餌（足跡）を置く
 - **パラメータ**
   - 視野の角度と距離・旋回の角度・歩幅・残す量・消える割合・広がる割合
-  - 皿の大きさ: 256×144 / 384×216 / 512×288
+  - 盤面の大きさ: 256×144 / 384×216 / 512×288
   - 色: 黄色い粘菌・サイバー・菌糸・白黒
 
 ## 技術構成
@@ -65,11 +65,11 @@ tests/       テストコード
 
 ロジックは `src/core/` にまとまっています。フレームワークや three に依存しない純粋なコードなので、ここを読むと仕組みが分かります。
 
-1. **[`src/core/physarum.ts`](src/core/physarum.ts)** — 3 点で足跡を読む → 曲がる → 進んで足跡を残す → 皿全体を広げて薄める
+1. **[`src/core/physarum.ts`](src/core/physarum.ts)** — 3 点で足跡を読む → 曲がる → 進んで足跡を残す → 盤面全体を広げて薄める
 2. **[`src/core/params.ts`](src/core/params.ts)** — 視野の角度と距離・旋回・歩幅・残す量・消える割合・広がる割合
 3. **[`src/data/presets.ts`](src/data/presets.ts)** — 動き方のプリセット（網目・輪・外側へ・細胞・細い筋）
 4. **[`src/shared/palette.ts`](src/shared/palette.ts)** — 足跡の濃さを色に変える表
-5. **[`src/view2d/scene/useSimScene.ts`](src/view2d/scene/useSimScene.ts)** — 固定の 1/60 秒で `step` を呼び、`fieldImage.ts` で皿を画像にして描く
+5. **[`src/view2d/scene/useSimScene.ts`](src/view2d/scene/useSimScene.ts)** — 固定の 1/60 秒で `step` を呼び、`fieldImage.ts` で盤面を画像にして描く
 
 1 匹のエージェントは、前方の左・前・右の足跡を読んで向きを決めます。\
 読みどころはこの分岐です（`step` の中）。
@@ -88,14 +88,14 @@ if (front > left && front > right) {
 ```
 
 曲がったら歩幅だけ進み、着いたマスに足跡を `deposit` だけ足します。\
-全員が動いたあと、`diffuseAndDecay` が皿全体を直します。各マスを「周りの 3 × 3 マスの平均」と混ぜ（`diffuse`）、少し消します（`decay`）。
+全員が動いたあと、`diffuseAndDecay` が盤面全体を直します。各マスを「周りの 3 × 3 マスの平均」と混ぜ（`diffuse`）、少し消します（`decay`）。
 
 ```ts
 scratch[here + col] = (trail[here + col] * keep + (sum / 9) * params.diffuse) * fade;
 ```
 
 足跡が広がるので、他のエージェントの足跡に気づけます。広がるほど太く、薄れるほど細くなります。\
-皿の端はつながっていて（トーラス）、片側から出ると反対側から戻ります。
+盤面の端はつながっていて（トーラス）、片側から出ると反対側から戻ります。
 
 ## 参考
 

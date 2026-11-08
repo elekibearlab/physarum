@@ -15,7 +15,7 @@ export type Preset = {
   /** Colors that suit the pattern. Choosing the preset selects them, and the menu can still change them */
   palette: Palette;
   spawn: Spawn;
-  /** Agents per 1000 cells, so a bigger dish gets more agents and looks the same */
+  /** Agents per 1000 cells, so a bigger field gets more agents and looks the same */
   density: number;
   params: Partial<Params>;
   /** Steps per frame when this preset is chosen */

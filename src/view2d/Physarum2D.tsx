@@ -10,8 +10,8 @@ import { SimCanvas } from './components/SimCanvas';
 import { ControlPanel } from './components/ControlPanel';
 
 /**
- * Dish sizes to choose from. All 16:9, the same shape as the video.
- * The number of agents follows the size, so a bigger dish looks the same, only bigger
+ * Field sizes to choose from. All 16:9, the same shape as the video.
+ * The number of agents follows the size, so a bigger field looks the same, only bigger
  */
 const BOARDS: BoardChoice[] = [
   { id: 's', name: { ja: '小さい', en: 'Small' }, width: 256, height: 144 },
@@ -20,7 +20,7 @@ const BOARDS: BoardChoice[] = [
 ];
 const DEFAULT_BOARD = BOARDS[1];
 
-/** Makes a dish with the agents of a preset placed with the seed */
+/** Makes a field with the agents of a preset placed with the seed */
 function makeSim(preset: Preset, board: BoardChoice, seed: number) {
   const count = Math.round(((board.width * board.height) / 1000) * preset.density);
   const sim = createSim(board.width, board.height, count, createRandom(seed));
@@ -37,7 +37,7 @@ export function Physarum2D() {
   const [params, setParams] = useState(() => paramsFor(FIRST_PRESET));
   const [board, setBoard] = useState(DEFAULT_BOARD);
   const [seed, setSeed] = useState(FIRST_SEED);
-  // A new dish size makes a new canvas, so keep the first dish for it
+  // A new field size makes a new canvas, so keep the first field for it
   const [initialSim, setInitialSim] = useState(() =>
     makeSim(FIRST_PRESET, DEFAULT_BOARD, FIRST_SEED),
   );
@@ -68,7 +68,7 @@ export function Physarum2D() {
     },
     /** Starts again with no trail: the same layout, but the slime has to find its way from scratch */
     clear: () => sceneRef.current?.load(makeSim(preset, board, seed)),
-    /** Makes a new canvas with a new dish, for a new size */
+    /** Makes a new canvas with a new field, for a new size */
     rebuild: (next: BoardChoice) => {
       setBoard(next);
       setInitialSim(makeSim(preset, next, seed));
@@ -121,7 +121,7 @@ export function Physarum2D() {
         />
       }
     >
-      {/* A new dish size changes the texture and the camera, so change the key to make a new scene */}
+      {/* A new field size changes the texture and the camera, so change the key to make a new scene */}
       <SimCanvas
         key={board.id}
         ref={sceneRef}
