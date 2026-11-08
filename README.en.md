@@ -49,9 +49,62 @@ Open the URL shown (usually `http://localhost:5173/`) in your browser.
 
 Press "JA | EN" at the top right, or add `?lang=en` to the URL, to switch to English.
 
-## Reading the code
+## Folders
 
-See [docs/code_guide.md](docs/code_guide.md) for the folder layout and a reading order (in Japanese).
+```
+src/
+  core/      The slime logic. Start reading here
+  data/      Movement presets
+  view2d/    The 2D screen
+  ui/        Shared screen parts
+  shared/    Keyboard, language and colors
+tests/       Tests
+```
+
+## Where to read
+
+The slime logic is in `src/core/`. It doesn't depend on any framework or on three, so reading it shows how it all works.
+
+1. **[`src/core/physarum.ts`](src/core/physarum.ts)** — read the trail at 3 points → turn → move and leave trail → spread and fade the whole dish
+2. **[`src/core/params.ts`](src/core/params.ts)** — sensor angle and distance, turning, step, deposit, fade and spread
+3. **[`src/data/presets.ts`](src/data/presets.ts)** — movement presets (Network, Ring, Bloom, Cells, Veins)
+4. **[`src/shared/palette.ts`](src/shared/palette.ts)** — the table that turns trail strength into color
+5. **[`src/view2d/scene/useSimScene.ts`](src/view2d/scene/useSimScene.ts)** — calls `step` at a fixed 1/60 s, and draws the dish as an image with `fieldImage.ts`
+
+One agent reads the trail at the front-left, front and front-right, and decides where to turn.\
+This branch inside `step` is the part to read.
+
+```ts
+if (front > left && front > right) {
+  // Front is the strongest: keep going straight
+} else if (front < left && front < right) {
+  // Both sides are stronger: turn to a random side
+  next += sim.random() < 0.5 ? turnAngle : -turnAngle;
+} else if (left > right) {
+  next += turnAngle; // left is stronger
+} else if (right > left) {
+  next -= turnAngle; // right is stronger
+}
+```
+
+After turning, the agent moves one step and adds `deposit` of trail to the cell it lands on.\
+When all agents have moved, `diffuseAndDecay` works on the whole dish. It mixes each cell with the average of its 3 × 3 neighbors (`diffuse`) and fades it a little (`decay`).
+
+```ts
+scratch[here + col] = (trail[here + col] * keep + (sum / 9) * params.diffuse) * fade;
+```
+
+Because the trail spreads, agents notice the trail of others. More spread makes thicker lines; more fade makes thinner ones.\
+The edges of the dish are connected (a torus): an agent that leaves on one side comes back on the other.
+
+## References
+
+- Jeff Jones, "Characteristics of pattern formation and evolution in approximations of Physarum transport networks", *Artificial Life* 16 (2010)
+- Sage Jenson, "Physarum" (sagejenson.com)
+
+## Documents
+
+- [Code guide](docs/code_guide.md) (Japanese) — rules for changing the code
 
 ## License
 
