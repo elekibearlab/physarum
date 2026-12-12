@@ -68,7 +68,7 @@ export const PRESETS: Preset[] = [
     id: 'cells',
     name: { ja: '細胞', en: 'Cells' },
     description: {
-      ja: '広い視野と大きな旋回で、丸い膜のような模様になる',
+      ja: '広いセンサーの角度で、丸い膜のような模様になる',
       en: 'A wide view and sharp turns give round, membrane-like shapes',
     },
     palette: 'cyber',
@@ -81,7 +81,7 @@ export const PRESETS: Preset[] = [
     id: 'veins',
     name: { ja: '細い筋', en: 'Fine veins' },
     description: {
-      ja: '視野を狭くすると、細くてまっすぐな筋が走る',
+      ja: 'センサーの角度を狭くすると、細くてまっすぐな筋が走る',
       en: 'A narrow view makes thin, straight veins',
     },
     palette: 'mono',

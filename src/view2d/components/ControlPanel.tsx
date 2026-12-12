@@ -104,7 +104,7 @@ export function ControlPanel(props: Props) {
 
       <Section title={t({ ja: '数値', en: 'Numbers' })}>
         <Slider
-          label={t({ ja: '視野の角度', en: 'Sensor angle' })}
+          label={t({ ja: 'センサーの角度', en: 'Sensor angle' })}
           value={props.params.sensorAngle}
           min={0.1}
           max={1.5}
@@ -113,14 +113,14 @@ export function ControlPanel(props: Props) {
           onChange={setParam('sensorAngle')}
         />
         <Slider
-          label={t({ ja: '視野の距離', en: 'Sensor distance' })}
+          label={t({ ja: 'センサーの距離', en: 'Sensor distance' })}
           value={props.params.sensorDistance}
           min={2}
           max={24}
           onChange={setParam('sensorDistance')}
         />
         <Slider
-          label={t({ ja: '旋回の角度', en: 'Turn angle' })}
+          label={t({ ja: '回転角', en: 'Turn angle' })}
           value={props.params.turnAngle}
           min={0.05}
           max={1.5}
@@ -147,7 +147,7 @@ export function ControlPanel(props: Props) {
           onChange={setParam('deposit')}
         />
         <Slider
-          label={t({ ja: '消える割合', en: 'Decay' })}
+          label={t({ ja: '薄れる割合', en: 'Decay' })}
           value={props.params.decay}
           min={0.01}
           max={0.4}
