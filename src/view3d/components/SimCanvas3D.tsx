@@ -13,7 +13,7 @@ type Props = Sim3DSceneOptions & {
 /**
  * Canvas for the box. It fills its parent. Dragging turns the camera.
  *
- * @param props.ref   Gets commands: restart, zoom
+ * @param props.ref   Gets commands: restart, step, clear, zoom
  * @param props.sim   Box with the agents
  * @param props.spawn How to place the agents on restart
  */

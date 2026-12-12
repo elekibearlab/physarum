@@ -1,5 +1,7 @@
 import {
+  AmbientLight,
   BoxGeometry,
+  DirectionalLight,
   Color,
   EdgesGeometry,
   LineBasicMaterial,
@@ -49,6 +51,15 @@ export function createStage3D(canvas: HTMLCanvasElement, size: number): Stage3D 
   const box = new EdgesGeometry(new BoxGeometry(size, size, size));
   const outline = new LineSegments(box, new LineBasicMaterial({ color: BOX_LINE }));
   scene.add(outline);
+
+  // Light only changes the surface (mesh) view; the points glow on their own.
+  // One light from the camera side and a dim one from behind, so tubes read as round
+  scene.add(new AmbientLight(0xffffff, 0.35));
+  const key = new DirectionalLight(0xffffff, 2.2);
+  key.position.set(1, 1.5, 1);
+  const back = new DirectionalLight(0xffffff, 0.6);
+  back.position.set(-1, -0.5, -1);
+  scene.add(key, back);
 
   return {
     scene,

@@ -2,10 +2,13 @@ import { useEffect, useRef, type RefObject } from 'react';
 import { spawn3D, step3D, type Sim3D, type Spawn3D } from '@/core/physarum3d';
 import { createAgentPoints } from './agentPoints';
 import { createStage3D } from './createStage';
+import { createTrailMesh } from './trailMesh';
 import type { Sim3DSceneHandle, Sim3DSceneOptions } from '../types';
 
 /** How often (seconds) the numbers on the panel are updated */
 const STATS_INTERVAL = 0.5;
+/** The surface is built again every this many frames. One build takes about 5–8 ms, so not every frame */
+const MESH_EVERY = 2;
 
 /**
  * Makes a Three.js scene on the canvas and moves the slime in the box, one step per drawn frame.
@@ -26,8 +29,18 @@ export function useSimScene3D(
   optionsRef.current = options;
   const zoomRef = useRef<(scale: number) => void>(() => {});
 
+  // The handle is made once, but choosing a behavior brings a new box and layout,
+  // so the commands read the current ones from here instead of keeping the first
+  const boxRef = useRef({ sim, spawn });
+  boxRef.current = { sim, spawn };
+
   const handleRef = useRef<Sim3DSceneHandle>({
-    restart: () => spawn3D(sim, spawn),
+    restart: () => spawn3D(boxRef.current.sim, boxRef.current.spawn),
+    step: () => step3D(boxRef.current.sim, optionsRef.current.params),
+    clear: () => {
+      boxRef.current.sim.trail.fill(0);
+      boxRef.current.sim.scratch.fill(0);
+    },
     zoom: (scale) => zoomRef.current(scale),
   });
 
@@ -38,7 +51,8 @@ export function useSimScene3D(
     }
     const stage = createStage3D(canvas, sim.size);
     const agents = createAgentPoints(sim);
-    stage.scene.add(agents.points);
+    const surface = createTrailMesh(sim.size);
+    stage.scene.add(agents.points, surface.mesh);
     zoomRef.current = stage.zoom;
 
     const observer = new ResizeObserver(([entry]) =>
@@ -53,7 +67,7 @@ export function useSimScene3D(
     const loop = (now: number) => {
       const delta = (now - last) / 1000;
       last = now;
-      const { running, autoRotate, params, palette, onStats } = optionsRef.current;
+      const { running, autoRotate, params, palette, view, threshold, onStats } = optionsRef.current;
       if (running) {
         step3D(sim, params);
       }
@@ -65,7 +79,13 @@ export function useSimScene3D(
         frames = 0;
         sinceStats = 0;
       }
-      agents.update(sim, palette);
+      agents.points.visible = view === 'points';
+      surface.mesh.visible = view === 'mesh';
+      if (view === 'points') {
+        agents.update(sim, palette);
+      } else if (frames % MESH_EVERY === 0 || !running) {
+        surface.update(sim, palette, threshold);
+      }
       stage.render();
       frame = requestAnimationFrame(loop);
     };
@@ -74,8 +94,9 @@ export function useSimScene3D(
     return () => {
       cancelAnimationFrame(frame);
       observer.disconnect();
-      stage.scene.remove(agents.points);
+      stage.scene.remove(agents.points, surface.mesh);
       agents.dispose();
+      surface.dispose();
       stage.dispose();
     };
   }, [canvasRef, sim]);

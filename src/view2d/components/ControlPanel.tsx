@@ -34,6 +34,7 @@ const degrees = (radians: number) => `${Math.round((radians * 180) / Math.PI)}°
 
 /**
  * The control panel on the right. From the top: "Playback", "Behaviors", "Numbers", "Field", "Display".
+ * Start again and Clear trail sit under Play, since they are pressed as often as it
  *
  * @param props.presets         Behaviors to choose from
  * @param props.presetId        Selected behavior
@@ -69,6 +70,14 @@ export function ControlPanel(props: Props) {
           </Button>
           <Button onClick={props.onStep} title="→">
             {t({ ja: '1コマ', en: 'Step' })}
+          </Button>
+        </ButtonRow>
+        <ButtonRow>
+          <Button onClick={props.onRestart} title="R">
+            {t({ ja: 'まき直す', en: 'Start again' })}
+          </Button>
+          <Button onClick={props.onClear} title="C">
+            {t({ ja: '跡を消す', en: 'Clear trail' })}
           </Button>
         </ButtonRow>
         <Slider
@@ -185,14 +194,6 @@ export function ControlPanel(props: Props) {
           max={99}
           onChange={props.onSeedChange}
         />
-        <ButtonRow>
-          <Button onClick={props.onRestart} title="R">
-            {t({ ja: 'まき直す', en: 'Start again' })}
-          </Button>
-          <Button onClick={props.onClear} title="C">
-            {t({ ja: '跡を消す', en: 'Clear trail' })}
-          </Button>
-        </ButtonRow>
       </Section>
 
       <Section title={t({ ja: '表示（動きには影響しない）', en: 'Display (visual only)' })}>

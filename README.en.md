@@ -22,6 +22,7 @@ By leaving trail of their own, they form networks and cell-like patterns.
 - **3D**
   - Agents move in a box of voxels, reading five spots: front, up, down, left and right
   - Presets: 3D network, sphere in (drag to turn the camera)
+  - View: points, mesh
 - **Parameters**
   - Sensor angle and distance, turn angle, step size, deposit, fade and spread
   - Field size: 256×144 / 384×216 / 512×288

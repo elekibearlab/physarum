@@ -16,9 +16,13 @@ const MAX_DELTA = 0.1;
 const MAX_FRAMES_PER_FRAME = 2;
 /** How often (seconds) the numbers on the panel are updated */
 const STATS_INTERVAL = 0.5;
-/** Radius of the food one drag drops (cells), and the trail it adds to each cell per frame */
-const FOOD_RADIUS = 4;
-const FOOD_AMOUNT = 2;
+/**
+ * Radius of the food one drag drops (cells), and the trail it adds to each cell per frame.
+ * The trail fades by `decay` (about 0.1) each step, so food settles near FOOD_AMOUNT / decay.
+ * 40 keeps it close to a vein (about 400), so slime notices it over its own trail
+ */
+const FOOD_RADIUS = 6;
+const FOOD_AMOUNT = 40;
 
 /**
  * Makes a Three.js scene on the canvas and moves the slime.

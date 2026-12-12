@@ -13,12 +13,17 @@ import {
 import { Workspace } from '@/ui';
 import { t } from '@/shared/i18n';
 import { useKeyboardShortcuts } from '@/shared/useKeyboardShortcuts';
-import type { Sim3DSceneHandle, Sim3DStats } from './types';
+import type { Sim3DSceneHandle, Sim3DStats, View3D } from './types';
 import { SimCanvas3D } from './components/SimCanvas3D';
 import { ControlPanel } from './components/ControlPanel';
 
 /** How much one press of zoom changes the camera distance */
 const ZOOM_STEP = 1.25;
+/**
+ * Trail amount where the surface is drawn at first. Measured on the 3D network at step 500:
+ * 3 makes the tubes much thicker than the lines of points, 6 breaks the faint paths apart
+ */
+const FIRST_THRESHOLD = 4;
 
 /** Makes a box with the agents of a preset placed */
 function makeSim(preset: Preset3D) {
@@ -38,6 +43,8 @@ export function Physarum3D() {
   const [palette, setPalette] = useState(FIRST_PRESET_3D.palette);
   const [running, setRunning] = useState(true);
   const [autoRotate, setAutoRotate] = useState(true);
+  const [view, setView] = useState<View3D>('points');
+  const [threshold, setThreshold] = useState(FIRST_THRESHOLD);
   const [stats, setStats] = useState<Sim3DStats>({ steps: 0, agents: AGENT_COUNT_3D, fps: 0 });
 
   const actions = {
@@ -50,15 +57,25 @@ export function Physarum3D() {
       setRunning(true);
     },
     toggleRunning: () => setRunning((value) => !value),
+    step: () => {
+      // Auto play while stepping one frame at a time is confusing, so stop it
+      setRunning(false);
+      sceneRef.current?.step();
+    },
     toggleRotate: () => setAutoRotate((value) => !value),
+    toggleView: () => setView((value) => (value === 'points' ? 'mesh' : 'points')),
     restart: () => sceneRef.current?.restart(),
+    clear: () => sceneRef.current?.clear(),
     zoomIn: () => sceneRef.current?.zoom(1 / ZOOM_STEP),
     zoomOut: () => sceneRef.current?.zoom(ZOOM_STEP),
   };
 
   useKeyboardShortcuts({
     Space: actions.toggleRunning,
+    ArrowRight: actions.step,
     KeyR: actions.restart,
+    KeyC: actions.clear,
+    KeyV: actions.toggleView,
     KeyA: actions.toggleRotate,
     Equal: actions.zoomIn,
     NumpadAdd: actions.zoomIn,
@@ -91,15 +108,21 @@ export function Physarum3D() {
           autoRotate={autoRotate}
           params={params}
           palette={palette}
+          view={view}
+          threshold={threshold}
           stats={stats}
           onPresetChange={(id) => actions.choosePreset(PRESETS_3D.find((item) => item.id === id)!)}
           onToggleRunning={actions.toggleRunning}
+          onStep={actions.step}
           onToggleRotate={actions.toggleRotate}
           onRestart={actions.restart}
+          onClear={actions.clear}
           onZoomIn={actions.zoomIn}
           onZoomOut={actions.zoomOut}
           onParamsChange={setParams}
           onPaletteChange={setPalette}
+          onViewChange={setView}
+          onThresholdChange={setThreshold}
         />
       }
     >
@@ -111,6 +134,8 @@ export function Physarum3D() {
         autoRotate={autoRotate}
         params={params}
         palette={palette}
+        view={view}
+        threshold={threshold}
         onStats={setStats}
       />
     </Workspace>

@@ -18,7 +18,7 @@ src/
     presets.ts           名前つきのプリセット
     presets3d.ts         3D のプリセットと箱の大きさ・エージェントの数
   view2d/              2D の画面
-  view3d/              3D の画面（エージェントを THREE.Points の光る点で描く。跡そのものは描かない）
+  view3d/              3D の画面（エージェントを THREE.Points の光る点で描く。「メッシュ」では跡をマーチングキューブで面にする）
   ui/                  画面で使う React の部品
   shared/              部品ではない処理（言語・キーボード・色）
   App.tsx              タイトルと 2D / 3D のメニュー（# で切り替え。M キーでも）
